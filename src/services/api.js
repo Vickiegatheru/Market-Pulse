@@ -33,3 +33,10 @@ export const fetchHistoricalData = async (symbol, resolution = 'D', from, to) =>
   });
   return response.data;
 };
+// ... existing exports (fetchStockQuote, fetchHistoricalData, etc.)
+
+// NEW: Fetch general market news
+export const fetchMarketNews = async () => {
+  const response = await api.get('/news?category=general&minId=10');
+  return response.data; // Returns an array of news articles
+};
